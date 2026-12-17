@@ -1,0 +1,17 @@
+[
+  {"id": "delhi", "name": "Delhi", "lat": 28.6139, "lon": 77.2090},
+  {"id": "mumbai", "name": "Mumbai", "lat": 19.0760, "lon": 72.8777},
+  {"id": "bengaluru", "name": "Bengaluru", "lat": 12.9716, "lon": 77.5946},
+  {"id": "chennai", "name": "Chennai", "lat": 13.0827, "lon": 80.2707},
+  {"id": "kolkata", "name": "Kolkata", "lat": 22.5726, "lon": 88.3639},
+  {"id": "hyderabad", "name": "Hyderabad", "lat": 17.3850, "lon": 78.4867},
+  {"id": "pune", "name": "Pune", "lat": 18.5204, "lon": 73.8567},
+  {"id": "ahmedabad", "name": "Ahmedabad", "lat": 23.0225, "lon": 72.5714},
+  {"id": "jaipur", "name": "Jaipur", "lat": 26.9124, "lon": 75.7873},
+  {"id": "lucknow", "name": "Lucknow", "lat": 26.8467, "lon": 80.9462},
+  {"id": "vrindavan", "name": "Vrindavan", "lat": 27.5650, "lon": 77.6593},
+  {"id": "mayapur", "name": "Mayapur", "lat": 23.4231, "lon": 88.3884},
+  {"id": "ujjain", "name": "Ujjain", "lat": 23.1765, "lon": 75.7885},
+  {"id": "guwahati", "name": "Guwahati", "lat": 26.1445, "lon": 91.7362},
+  {"id": "thiruvananthapuram", "name": "Thiruvananthapuram", "lat": 8.5241, "lon": 76.9366}
+]

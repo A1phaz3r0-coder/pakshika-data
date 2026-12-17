@@ -1,0 +1,51 @@
+# Regenerates the ISKCON calendar files and publishes them with GitHub Pages.
+# Runs on every push, on the 1st of each month (so a new year appears on its
+# own, and the app's weekly check sees any change), and by hand.
+name: Publish calendar files
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 2 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r generator/requirements.txt
+      - name: Check against published ISKCON calendars
+        run: python -I generator/test_known_dates.py
+      - name: Generate this year and next
+        run: |
+          python -I generator/generate.py _site
+          cp site/index.html _site/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
